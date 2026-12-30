@@ -1,2 +1,6 @@
-spring.application.name: pocket-ledger
-spring.thymeleaf.cache: false
+spring:
+  application:
+    name: pocket-ledger
+
+  thymeleaf:
+    cache: false

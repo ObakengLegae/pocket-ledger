@@ -13,7 +13,7 @@ public class HomeController {
     public String home(Model model) {
         model.addAttribute("appName", "PocketLedger");
         model.addAttribute("tagline", "Placeholder");
-        model.addAttribute("today", LocalDate.now().toString());
+        model.addAttribute("today", LocalDate.now());
         return "home";
     }
 
