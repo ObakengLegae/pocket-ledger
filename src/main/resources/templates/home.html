@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 </head>
 <body>
-  <h1 th:text="${appName}"></h1>
-  <h1 th:text="${tagline}"></h1>
-  <h1 th:text="${today}"></h1>
+  <main class="container">
+    <h1 th:text="${appName}">PocketLedger</h1>
+    <p th:text="${tagline}">tagline</p>
+    <p th:text="${today}">Today's date</p>
+  </main>
 </body>
 </html>
