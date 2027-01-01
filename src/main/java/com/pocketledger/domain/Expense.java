@@ -8,5 +8,6 @@ public record Expense(
         String description,
         BigDecimal amount,
         Category category,
-        LocalDate date
+        LocalDate date,
+        String notes
 ) {}
