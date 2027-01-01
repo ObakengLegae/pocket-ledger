@@ -21,8 +21,9 @@ public class ExpensesController {
     }
     @GetMapping("/expenses")
     public String expenses(Model model) {
-        model.addAttribute("expenses", this.expenses.findAll());
-        model.addAttribute("totalSpent", totalExpenses());
+        List<Expense> expensesList = this.expenses.findAll();
+        model.addAttribute("expenses", expensesList);
+        model.addAttribute("totalSpent", totalExpenses(expensesList));
         return "expenses/list";
     }
 
@@ -34,12 +35,10 @@ public class ExpensesController {
         return "expenses/detail";
     }
 
-    private BigDecimal totalExpenses() {
-        List<Expense> expenses = this.expenses.findAll();
+    private BigDecimal totalExpenses(List<Expense> expenses) {
         BigDecimal total = BigDecimal.ZERO;
-
         for (Expense expense: expenses) {
-            total.add(expense.amount());
+            total = total.add(expense.amount());
         }
         return total;
     }
