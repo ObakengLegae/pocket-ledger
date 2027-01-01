@@ -3,6 +3,8 @@
       th:replace="~{fragments/layout :: base('Expenses', ~{::section})}">
 <body>
   <section>
+    <h1 th:text="|Expenses: ${#lists.size(expenses)}|">Expenses</h1>
+    <p th:text="|R ${#numbers.formatDecimal(totalSpent, 1, 'COMMA', 2, 'POINT')}|">R 0.00</p>
     <p th:if="${#lists.isEmpty(expenses)}">No expenses recorded</p>
     
     <table th:unless="${#lists.isEmpty(expenses)}">
