@@ -14,8 +14,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class InMemoryExpenseRepository implements ExpenseRepository{
-    private ConcurrentHashMap<Long, Expense> expenses = new ConcurrentHashMap<>();
-    private AtomicLong idSequence = new AtomicLong(1);
+    private final ConcurrentHashMap<Long, Expense> expenses = new ConcurrentHashMap<>();
+    private final AtomicLong idSequence = new AtomicLong(1);
 
     public InMemoryExpenseRepository() {
         seedExpenses();
@@ -36,11 +36,12 @@ public class InMemoryExpenseRepository implements ExpenseRepository{
 
     public Expense addExpense(String description, BigDecimal amount, Category category, LocalDate date) {
         long id = idSequence.getAndIncrement();
-        Expense expense = new Expense(id, description, amount, category, date);
+        Expense expense = new Expense(id, description, amount, category, date, null);
         expenses.put(id, expense);
         return expense;
     }
 
+    @Override
     public List<Expense> findAll() {
         List<Expense> newestFirst = expenses.values().stream()
                 .sorted(Comparator.comparing(Expense::date).reversed())
@@ -48,6 +49,7 @@ public class InMemoryExpenseRepository implements ExpenseRepository{
         return newestFirst;
     }
 
+    @Override
     public Optional<Expense> findById(Long id) {
         return Optional.ofNullable(expenses.get(id));
     }
