@@ -1,16 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pocket Ledger</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-</head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: base('Home', ~{::section})}">
 <body>
-  <main class="container">
-    <h1 th:text="${appName}">PocketLedger</h1>
-    <p th:text="${tagline}">tagline</p>
-    <p th:text="${today}">Today's date</p>
-  </main>
+<section>
+  <h1 th:text="${appName}">PocketLedger</h1>
+  <p th:text="${tagline}">Track your spending</p>
+  <p th:text="${#temporals.format(today, 'dd MMMM yyyy')}">Dec 31, 2026</p>
+</section>
 </body>
 </html>
