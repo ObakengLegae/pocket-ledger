@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="base(title, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | PocketLedger'">PocketLedger</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<header class="container">
+  <nav>
+    <ul>
+      <li><strong><a th:href="@{/}">PocketLedger</a></strong></li>
+    </ul>
+    <ul>
+      <li><a th:href="@{/}">Home</a></li>
+      <li><a th:href="@{/expenses}">Expenses</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container" th:insert="${content}"></main>
+
+<footer class="container">
+  <small>PocketLedger — Personal Expense &amp; Budget Tracker</small>
+</footer>
+</body>
+</html>
