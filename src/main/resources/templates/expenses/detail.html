@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: base('Expenses', ~{::section})}">
+      th:replace="~{fragments/layout :: base('Expense Details', ~{::section})}">
 <body>
 <section>
   <nav aria-label="breadcrumb">
@@ -24,8 +24,10 @@
       
       <th:block th:if="${expense.category != null}">
         <dt>Category</dt>
-        <dd th:text="${expense.category}">Food</dd>
+        <dd th:text="${expense.category.displayName}">Food</dd>
       </th:block>
+      <dt>Notes</dt>
+      <dd th:text="${#strings.isEmpty(expense.notes) ? 'No notes' : expense.notes}">No notes</dd>
     </dl>
     
     <footer>
