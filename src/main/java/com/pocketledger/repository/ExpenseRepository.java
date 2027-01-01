@@ -14,7 +14,7 @@ public interface ExpenseRepository {
 
     /**
      * @param id The expense id
-     * @return An expense or null
+     * @return An expense or Optional.empty()
      */
     Optional<Expense> findById(Long id);
 }
