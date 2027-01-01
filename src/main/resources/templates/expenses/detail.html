@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: base('Expenses', ~{::section})}">
+<body>
+<section>
+  <nav aria-label="breadcrumb">
+    <ul>
+      <li><a th:href="@{/expenses}">Expenses</a></li>
+      <li th:text="${expense.description}">Groceries</li>
+    </ul>
+  </nav>
+  
+  <article>
+    <header>
+      <h2 th:text="${expense.description}">Groceries</h2>
+    </header>
+    
+    <dl>
+      <dt>Date</dt>
+      <dd th:text="${#temporals.format(expense.date, 'EEEE, dd MMMM yyyy')}">Friday, 01 January 2027</dd>
+      
+      <dt>Amount</dt>
+      <dd th:text="|R ${#numbers.formatDecimal(expense.amount, 1, 'COMMA', 2, 'POINT')}|">R 50.00</dd>
+      
+      <th:block th:if="${expense.category != null}">
+        <dt>Category</dt>
+        <dd th:text="${expense.category}">Food</dd>
+      </th:block>
+    </dl>
+    
+    <footer>
+      <a th:href="@{/expenses}" role="button" class="secondary">Back to Expenses</a>
+    </footer>
+  </article>
+</section>
+</body>
+</html>
